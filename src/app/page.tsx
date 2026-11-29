@@ -124,7 +124,7 @@ export default function Home() {
         if (s.has_registration) {
           if (socialFlow && s.social_flow_completed) {
             setApplicationComplete(true);
-          } else if (s.status === "video_uploaded" && s.has_payment) {
+          } else if (s.status === "video_uploaded") {
             setApplicationComplete(true);
           } else if (s.staged_video_id) {
             setStagedVideo(String(s.staged_video_id), "Your video");
@@ -337,3 +337,4 @@ export default function Home() {
       return <Registration />;
   }
 }
+```[cite: 5]
