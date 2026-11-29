@@ -337,4 +337,4 @@ export default function Home() {
       return <Registration />;
   }
 }
-```[cite: 5]
+
