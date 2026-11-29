@@ -4,8 +4,6 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { TrustCard } from "@/components/ui/TrustCard";
 import { getLocale, t } from "@/lib/i18n";
-import { getTelegramUserId } from "@/lib/telegram";
-import { isGameEnabledForUser } from "@/lib/penaltyConfig";
 
 interface WelcomeProps {
   onStartPlayer: () => void;
@@ -15,7 +13,8 @@ interface WelcomeProps {
 
 export function Welcome({ onStartPlayer, onStartAgent, onStartGame }: WelcomeProps) {
   const isEnglish = getLocale() === "en";
-  const showGame = isGameEnabledForUser(getTelegramUserId());
+  const showGame = false;
+  void onStartGame;
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background">
@@ -89,3 +88,5 @@ export function Welcome({ onStartPlayer, onStartAgent, onStartGame }: WelcomePro
     </div>
   );
 }
+
+
