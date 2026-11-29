@@ -4,8 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { StepLayout } from "@/components/layout/StepLayout";
 import { ClubBadge } from "@/components/ui/ClubBadge";
 import {
-  initiateAgentCheckout,
-  getAgentPaymentStatus,
   getAgentProfile,
   getAgentPrices,
   getAgentConfig,
@@ -42,7 +40,6 @@ export function AgentPayment() {
     priority: FALLBACK_PRIORITY,
   });
   const [pricesLoaded, setPricesLoaded] = useState(false);
-  const [paymentEnabled, setPaymentEnabled] = useState(true);
   const [configLoaded, setConfigLoaded] = useState(false);
 
   const playersCount = agentProfile?.playersAdded ?? 0;
@@ -62,21 +59,15 @@ export function AgentPayment() {
       ] as const,
     [prices],
   );
-  const unitPrice =
-    tariffs.find((tar) => tar.key === submissionType)?.price ?? prices.standard;
-  const totalStars = unitPrice * playersCount;
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      // Single config endpoint returns prices + payment_enabled flag.
       try {
         const cfg = await getAgentConfig();
         if (cancelled) return;
         setPrices({ standard: cfg.standard, priority: cfg.priority });
-        setPaymentEnabled(cfg.payment_enabled);
       } catch {
-        // Fallback to legacy /prices if /config is not yet deployed.
         try {
           const p = await getAgentPrices();
           if (cancelled) return;
@@ -157,7 +148,7 @@ export function AgentPayment() {
     }
     try {
       setIsSubmitting(true);
-      const res = await submitAgentFree({
+      await submitAgentFree({
         telegram_user_id: tgId,
         submission_type: submissionType,
       });
@@ -166,74 +157,6 @@ export function AgentPayment() {
         unitPrice: 0,
         totalStars: 0,
       });
-      void res;
-      setPaid(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t("misc.something_wrong"));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handlePay = async () => {
-    setError("");
-    const tgId = getTelegramUserId();
-    if (!tgId) {
-      setError(t("misc.open_from_tg"));
-      return;
-    }
-    try {
-      setIsSubmitting(true);
-      const payment = await initiateAgentCheckout({
-        telegram_user_id: tgId,
-        submission_type: submissionType,
-      });
-      setAgentCheckout({
-        submissionType,
-        unitPrice: payment.unit_price,
-        totalStars: payment.total_stars,
-      });
-
-      const webapp = getWebApp();
-      if (!webapp?.openInvoice) {
-        setError(t("pay.invoice_unavailable"));
-        return;
-      }
-
-      const invoiceResult = await new Promise<
-        "paid" | "cancelled" | "failed" | "pending"
-      >((resolve) => {
-        try {
-          webapp.openInvoice(payment.invoice_link, (status) => resolve(status));
-        } catch {
-          resolve("failed");
-        }
-      });
-
-      if (invoiceResult === "cancelled" || invoiceResult === "failed") {
-        setError(t("pay.not_confirmed"));
-        return;
-      }
-
-      const startedAt = Date.now();
-      const timeoutMs = invoiceResult === "paid" ? 90_000 : 180_000;
-      let confirmed = false;
-      while (Date.now() - startedAt < timeoutMs) {
-        try {
-          const ps = await getAgentPaymentStatus(tgId, payment.payment_id);
-          if (ps.status === "success") {
-            confirmed = true;
-            break;
-          }
-        } catch {
-          // transient error — keep polling
-        }
-        await new Promise((r) => setTimeout(r, 2000));
-      }
-      if (!confirmed) {
-        setError(t("pay.not_confirmed"));
-        return;
-      }
       setPaid(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : t("misc.something_wrong"));
@@ -282,14 +205,10 @@ export function AgentPayment() {
     <StepLayout
       step={2}
       stepLabelOverride={t("agent.step.payment")}
-      ctaLabel={
-        paymentEnabled
-          ? t("agent.pay.cta", { amount: totalStars })
-          : t("agent.pay.cta_free")
-      }
+      ctaLabel={t("agent.pay.cta_free")}
       ctaLoading={isSubmitting}
       ctaDisabled={playersCount < 2 || !pricesLoaded || !configLoaded}
-      onCta={paymentEnabled ? handlePay : handleSubmitFree}
+      onCta={handleSubmitFree}
     >
       <div className="space-y-5">
         <ClubBadge />
@@ -300,11 +219,9 @@ export function AgentPayment() {
           </p>
         </div>
 
-        {!paymentEnabled && configLoaded ? (
-          <div className="rounded-xl border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-text-primary">
-            {t("agent.pay.free_note")}
-          </div>
-        ) : null}
+        <div className="rounded-xl border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-text-primary">
+          {t("agent.pay.free_note")}
+        </div>
 
         <div className="space-y-3">
           {tariffs.map((tariff) => {
@@ -321,9 +238,6 @@ export function AgentPayment() {
                 }`}
               >
                 <p className="font-semibold text-text-primary">{t(tariff.labelKey)}</p>
-                <p className="text-sm text-text-secondary">
-                  {tariff.price} Stars / {t("agent.pay.per_player")}
-                </p>
               </button>
             );
           })}
@@ -362,12 +276,6 @@ export function AgentPayment() {
                 : t("agent.pay.tariff.standard")}
             </span>
           </div>
-          {paymentEnabled ? (
-            <div className="mt-3 border-t border-border pt-3 flex justify-between">
-              <span className="font-semibold text-text-primary">{t("agent.pay.total")}</span>
-              <span className="font-bold text-brand">{totalStars} Stars</span>
-            </div>
-          ) : null}
         </div>
 
         {error ? (
