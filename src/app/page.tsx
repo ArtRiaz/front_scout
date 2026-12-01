@@ -15,6 +15,7 @@ import { AgentMiniSummary } from "@/components/screens/AgentMiniSummary";
 import { AgentPlayers } from "@/components/screens/AgentPlayers";
 import { AgentPayment } from "@/components/screens/AgentPayment";
 import { PenaltyGame } from "@/components/screens/PenaltyGame";
+import { TransferVision } from "@/components/screens/TransferVision";
 
 function FlowCompleteScreen() {
   // UK/RU scouts trigger a viewing-invite DM from Notion; that DM only
@@ -191,7 +192,7 @@ export default function Home() {
     const webapp = getWebApp();
     if (!webapp) return;
 
-    if (appView === "game") {
+    if (appView === "game" || appView === "tvs") {
       webapp.BackButton.show();
       const backToFlow = () => setAppView("flow");
       webapp.BackButton.onClick(backToFlow);
@@ -291,6 +292,10 @@ export default function Home() {
     return <PenaltyGame onExit={() => setAppView("flow")} />;
   }
 
+  if (appView === "tvs") {
+    return <TransferVision onBack={() => setAppView("flow")} />;
+  }
+
   if (applicationComplete) {
     return <FlowCompleteScreen />;
   }
@@ -309,6 +314,7 @@ export default function Home() {
           setShowWelcome(false);
         }}
         onStartGame={() => setAppView("game")}
+        onStartTvs={() => setAppView("tvs")}
       />
     );
   }
