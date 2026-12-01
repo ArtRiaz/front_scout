@@ -17,10 +17,9 @@ import { AgentPayment } from "@/components/screens/AgentPayment";
 import { PenaltyGame } from "@/components/screens/PenaltyGame";
 import { TransferVision } from "@/components/screens/TransferVision";
 
+type ScreenView = "flow" | "game" | "tvs";
+
 function FlowCompleteScreen() {
-  // UK/RU scouts trigger a viewing-invite DM from Notion; that DM only
-  // reaches players who have already started the bot. The English flow
-  // doesn't use this surface, so the hint is intentionally empty there.
   const botHint = t("done.bot_hint_uk");
   return (
     <div className="flex flex-col items-center justify-center min-h-[100dvh] px-5">
@@ -59,14 +58,6 @@ function FlowCompleteScreen() {
   );
 }
 
-/**
- * Determine whether to use social verification flow.
- *
- * Priority:
- * 1. URL ?flow=payment → always Stars payment
- * 2. URL ?flow=social  → always social verification
- * 3. Default: locale uk → social, otherwise → payment
- */
 function shouldUseSocialFlow(): boolean {
   if (typeof window !== "undefined") {
     const forcedFlow = new URLSearchParams(window.location.search)
@@ -92,13 +83,13 @@ export default function Home() {
     setFlowKind,
     setAgentSubStep,
     setAgentProfile,
-    appView,
-    setAppView,
   } = useFormStore();
+
   const [hydrated, setHydrated] = useState(false);
   const [statusLoadError, setStatusLoadError] = useState<string | null>(null);
   const [showWelcome, setShowWelcome] = useState(false);
   const [isSocialFlow, setIsSocialFlow] = useState(false);
+  const [view, setView] = useState<ScreenView>("flow");
 
   useEffect(() => {
     initTelegram();
@@ -192,9 +183,9 @@ export default function Home() {
     const webapp = getWebApp();
     if (!webapp) return;
 
-    if (appView === "game" || appView === "tvs") {
+    if (view === "game" || view === "tvs") {
       webapp.BackButton.show();
-      const backToFlow = () => setAppView("flow");
+      const backToFlow = () => setView("flow");
       webapp.BackButton.onClick(backToFlow);
       return () => {
         webapp.BackButton.offClick(backToFlow);
@@ -248,8 +239,7 @@ export default function Home() {
     setAgentSubStep,
     setFlowKind,
     setAgentProfile,
-    appView,
-    setAppView,
+    view,
   ]);
 
   if (!hydrated) {
@@ -288,12 +278,12 @@ export default function Home() {
     );
   }
 
-  if (appView === "game") {
-    return <PenaltyGame onExit={() => setAppView("flow")} />;
+  if (view === "game") {
+    return <PenaltyGame onExit={() => setView("flow")} />;
   }
 
-  if (appView === "tvs") {
-    return <TransferVision onBack={() => setAppView("flow")} />;
+  if (view === "tvs") {
+    return <TransferVision onBack={() => setView("flow")} />;
   }
 
   if (applicationComplete) {
@@ -304,17 +294,19 @@ export default function Home() {
     return (
       <Welcome
         onStartPlayer={() => {
+          setView("flow");
           setFlowKind("player");
           setShowWelcome(false);
         }}
         onStartAgent={() => {
+          setView("flow");
           setFlowKind("agent");
           setAgentSubStep("register");
           setAgentProfile(null);
           setShowWelcome(false);
         }}
-        onStartGame={() => setAppView("game")}
-        onStartTvs={() => setAppView("tvs")}
+        onStartGame={() => setView("game")}
+        onStartTvs={() => setView("tvs")}
       />
     );
   }
