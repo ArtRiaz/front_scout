@@ -9,7 +9,7 @@ interface WelcomeProps {
   onStartPlayer: () => void;
   onStartAgent: () => void;
   onStartGame: () => void;
-  onStartTvs?: () => void;
+  onStartTvs: () => void;
 }
 
 export function Welcome({
@@ -20,14 +20,6 @@ export function Welcome({
 }: WelcomeProps) {
   const isEnglish = getLocale() === "en";
   void onStartGame;
-
-  const handleTvsClick = () => {
-    if (onStartTvs) {
-      onStartTvs();
-      return;
-    }
-    onStartPlayer();
-  };
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background">
@@ -89,12 +81,11 @@ export function Welcome({
           </Button>
         )}
 
-        <Button onClick={handleTvsClick} className="welcome-cta">
-          Узнай свой уровень
+        <Button onClick={onStartTvs} className="welcome-cta">
+          {isEnglish ? "Find Your Level" : "Знайди свій рівень"}
         </Button>
       </div>
     </div>
   );
 }
-
 
