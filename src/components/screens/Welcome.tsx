@@ -9,12 +9,25 @@ interface WelcomeProps {
   onStartPlayer: () => void;
   onStartAgent: () => void;
   onStartGame: () => void;
+  onStartTvs?: () => void;
 }
 
-export function Welcome({ onStartPlayer, onStartAgent, onStartGame }: WelcomeProps) {
+export function Welcome({
+  onStartPlayer,
+  onStartAgent,
+  onStartGame,
+  onStartTvs,
+}: WelcomeProps) {
   const isEnglish = getLocale() === "en";
-  const showGame = false;
   void onStartGame;
+
+  const handleTvsClick = () => {
+    if (onStartTvs) {
+      onStartTvs();
+      return;
+    }
+    onStartPlayer();
+  };
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background">
@@ -75,15 +88,10 @@ export function Welcome({ onStartPlayer, onStartAgent, onStartGame }: WelcomePro
             {t("welcome.cta")}
           </Button>
         )}
-        {showGame && (
-          <button
-            type="button"
-            onClick={onStartGame}
-            className="flex h-12 w-full items-center justify-center rounded-xl border border-club-red/30 bg-club-red-subtle font-semibold text-club-red transition-colors hover:bg-club-red/10"
-          >
-            {t("game.open")}
-          </button>
-        )}
+
+        <Button onClick={handleTvsClick} className="welcome-cta">
+          Узнай свой уровень
+        </Button>
       </div>
     </div>
   );
