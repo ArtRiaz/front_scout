@@ -81,7 +81,7 @@ export function TransferVision({ onBack }: TransferVisionProps) {
     <StepLayout
       step={0}
       stepLabelOverride="Transfer Vision System"
-      ctaLabel="Написать в личные"
+      ctaLabel="Написати в особисті"
       onCta={handleOpenTelegramDm}
     >
       <div className="space-y-5 pt-2 pb-4">
@@ -199,7 +199,7 @@ export function TransferVision({ onBack }: TransferVisionProps) {
         <section className="rounded-2xl border border-brand/25 bg-brand/5 p-4 text-center space-y-3">
           <p className="text-xs leading-relaxed text-text-secondary">
             Щоб підібрати формат аналізу, надіслати посилання на матчі та дізнатися
-            деталі, скористайтеся кнопкою «Написать в личные».
+            деталі, скористайтеся кнопкою «Написати в особисті».
           </p>
           <button
             type="button"
