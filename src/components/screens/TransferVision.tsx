@@ -9,20 +9,20 @@ const TELEGRAM_DM_URL = "https://t.me/ArtemRiaz22";
 
 const HIGHLIGHTS = [
   {
-    title: "Индивидуальный индекс — TVS Index (0–1000)",
-    desc: "Оценка игровой эффективности с учётом вашей позиции, игровых функций и сравнения с аналогами в разных лигах.",
+    title: "Індивідуальний індекс — TVS Index (0–1000)",
+    desc: "Оцінка ігрової ефективності з урахуванням вашої позиції, ігрових функцій та порівняння з гравцями аналогічного амплуа в різних лігах.",
   },
   {
-    title: "Физический, технический и тактический профили",
-    desc: "Разбор скорости, интенсивности, работы с мячом, перемещений без мяча и принятия решений с привязкой к видео.",
+    title: "Фізичний, технічний і тактичний профілі",
+    desc: "Розбір швидкості, інтенсивності, роботи з м'ячем, переміщень без м'яча та ухвалення рішень із прив'язкою до відео.",
   },
   {
-    title: "Transfer Roadmap — трансферная карта",
-    desc: "Предварительные ориентиры по странам, дивизионам и клубам, куда целесообразно отправлять резюме и ехать на просмотр.",
+    title: "Transfer Roadmap — трансферна карта",
+    desc: "Попередні орієнтири щодо країн, дивізіонів і клубів, куди доцільно надсилати резюме та їхати на перегляд.",
   },
   {
-    title: "База и трансферные возможности",
-    desc: "Шанс попасть в цифровую скаутинговую базу и рассматриваться под запросы клубов.",
+    title: "База та трансферні можливості",
+    desc: "Можливість потрапити до цифрової скаутингової бази та розглядатися під запити футбольних клубів.",
   },
 ];
 
@@ -30,25 +30,25 @@ const PRODUCTS = [
   {
     name: "TVS BASIC",
     material: "1 матч",
-    result: "Индекс и индивидуальный игровой профиль",
+    result: "Індекс та індивідуальний ігровий профіль",
   },
   {
     name: "TVS PROFESSIONAL",
-    material: "3 матча",
-    result: "Комплексная оценка, позиционный бенчмаркинг и рекомендации",
+    material: "3 матчі",
+    result: "Комплексна оцінка, позиційний бенчмаркінг та рекомендації",
   },
   {
     name: "TVS TRANSFER ROADMAP",
-    material: "3–5 матчей",
-    result: "Оценка + ориентиры по странам, лигам и клубам",
+    material: "3–5 матчів",
+    result: "Оцінка + орієнтири щодо країн, ліг і клубів",
   },
 ];
 
 const DEMO_ROADMAP = [
-  { country: "🇲🇩 Молдова", league: "Super Liga", status: "Приоритет" },
-  { country: "🇬🇪 Грузия", league: "Erovnuli Liga 2", status: "Приоритет" },
-  { country: "🇺🇦 Украина", league: "Первая лига", status: "Перспектива" },
-  { country: "🇵🇱 Польша", league: "II Liga", status: "Доп. оценка" },
+  { country: "🇲🇩 Молдова", league: "Super Liga", status: "Пріоритет" },
+  { country: "🇬🇪 Грузія", league: "Erovnuli Liga 2", status: "Пріоритет" },
+  { country: "🇺🇦 Україна", league: "Перша ліга", status: "Перспектива" },
+  { country: "🇵🇱 Польща", league: "II Liga", status: "Дод. оцінка" },
 ];
 
 interface TransferVisionProps {
@@ -81,7 +81,7 @@ export function TransferVision({ onBack }: TransferVisionProps) {
     <StepLayout
       step={0}
       stepLabelOverride="Transfer Vision System"
-      ctaLabel="Написать в Telegram"
+      ctaLabel="Написать в личные"
       onCta={handleOpenTelegramDm}
     >
       <div className="space-y-5 pt-2 pb-4">
@@ -92,18 +92,18 @@ export function TransferVision({ onBack }: TransferVisionProps) {
             Transfer Vision System
           </p>
           <h2 className="mt-1 text-xl font-bold text-text-primary">
-            Узнай свой уровень. Определи свой потенциал. Найди путь к следующему трансферу.
+            Дізнайся свій рівень. Визнач свій потенціал. Знайди шлях до наступного трансферу.
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-            Система цифрового скаутинга, объединяющая ИИ, видеоаналитику и методологию
-            профессиональной селекции. Помогает понять свой текущий уровень, подходящие
-            чемпионаты и клубы, а также куда стоит ехать на просмотр.
+            Система цифрового скаутингу, яка поєднує штучний інтелект, відеоаналітику та
+            методологію професійної футбольної селекції. Допомагає зрозуміти свій поточний
+            рівень, відповідні чемпіонати та клуби, а також куди варто їхати на перегляд.
           </p>
         </section>
 
         <section className="space-y-2.5">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">
-            Что вы получите
+            Що ви отримаєте
           </h3>
           {HIGHLIGHTS.map((item) => (
             <div
@@ -122,10 +122,10 @@ export function TransferVision({ onBack }: TransferVisionProps) {
           <div className="flex items-baseline justify-between gap-2">
             <div>
               <p className="text-xs font-medium text-text-tertiary">
-                Пример отчёта · Правый вингер · 21 год · 3 матча
+                Приклад звіту · Правий вінгер · 21 рік · 3 матчі
               </p>
               <h3 className="text-base font-bold text-text-primary">
-                Демо-профиль TVS Index
+                Демо-профіль TVS Index
               </h3>
             </div>
             <span className="rounded-full bg-brand/10 px-3 py-1 text-sm font-extrabold text-brand">
@@ -135,11 +135,11 @@ export function TransferVision({ onBack }: TransferVisionProps) {
 
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-xl bg-surface-secondary p-2.5">
-              <span className="text-text-tertiary block">Физика</span>
+              <span className="text-text-tertiary block">Фізика</span>
               <span className="font-bold text-text-primary">76 / 100</span>
             </div>
             <div className="rounded-xl bg-surface-secondary p-2.5">
-              <span className="text-text-tertiary block">Техника</span>
+              <span className="text-text-tertiary block">Техніка</span>
               <span className="font-bold text-text-primary">72 / 100</span>
             </div>
             <div className="rounded-xl bg-surface-secondary p-2.5">
@@ -147,14 +147,14 @@ export function TransferVision({ onBack }: TransferVisionProps) {
               <span className="font-bold text-text-primary">65 / 100</span>
             </div>
             <div className="rounded-xl bg-surface-secondary p-2.5">
-              <span className="text-text-tertiary block">Решения</span>
+              <span className="text-text-tertiary block">Рішення</span>
               <span className="font-bold text-text-primary">62 / 100</span>
             </div>
           </div>
 
           <div className="border-t border-border pt-3 space-y-2">
             <p className="text-xs font-semibold text-text-primary">
-              Пример Transfer Roadmap
+              Приклад Transfer Roadmap
             </p>
             {DEMO_ROADMAP.map((row) => (
               <div
@@ -170,13 +170,13 @@ export function TransferVision({ onBack }: TransferVisionProps) {
           </div>
 
           <p className="text-[11px] leading-snug text-text-tertiary">
-            Показатели и направления приведены условно для демонстрации формата продукта.
+            Показники та напрямки наведені умовно для демонстрації формату продукту.
           </p>
         </section>
 
         <section className="space-y-2.5">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">
-            Форматы анализа
+            Формати аналізу
           </h3>
           {PRODUCTS.map((p) => (
             <div
@@ -198,25 +198,15 @@ export function TransferVision({ onBack }: TransferVisionProps) {
 
         <section className="rounded-2xl border border-brand/25 bg-brand/5 p-4 text-center space-y-3">
           <p className="text-xs leading-relaxed text-text-secondary">
-            Чтобы подобрать формат анализа, отправить ссылки на матчи и получить детали,
-            напишите напрямую в Telegram:
+            Щоб підібрати формат аналізу, надіслати посилання на матчі та дізнатися
+            деталі, скористайтеся кнопкою «Написать в личные».
           </p>
-          <a
-            href={TELEGRAM_DM_URL}
-            onClick={(e) => {
-              e.preventDefault();
-              handleOpenTelegramDm();
-            }}
-            className="flex h-12 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-light"
-          >
-            Перейти в личные сообщения (@ArtemRiaz22)
-          </a>
           <button
             type="button"
             onClick={onBack}
             className="w-full py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary"
           >
-            Назад на главную
+            Назад на головну
           </button>
         </section>
       </div>
